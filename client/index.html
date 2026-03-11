@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TechZone – Gadgets & Electronics</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/components.css"/>
+</head>
+<body>
+  <nav class="navbar">
+    <a class="nav-logo" href="index.html">Tech<span>Zone</span></a>
+    <div class="nav-search">
+      <span>🔍</span>
+      <input type="text" id="searchInput" placeholder="Search phones, laptops..." oninput="applyFilters()"/>
+    </div>
+    <div class="nav-right">
+      <div id="authButtons">
+        <button class="nav-btn" onclick="openModal('loginModal')">Login</button>
+        <button class="nav-btn primary" onclick="openModal('registerModal')">Sign Up</button>
+      </div>
+      <div id="userMenu" style="display:none;align-items:center;gap:8px">
+        <span class="nav-btn" id="userGreeting" style="cursor:default"></span>
+        <button class="nav-btn" onclick="logout()">Logout</button>
+      </div>
+      <button class="nav-btn" onclick="openCart()">🛒 Cart <span class="cart-count" id="cartCount">0</span></button>
+    </div>
+  </nav>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('shop',this)">🏪 Shop</button>
+    <button class="tab" onclick="switchTab('orders',this)">📦 My Orders</button>
+    <button class="tab" onclick="switchTab('track',this)">🔍 Track Order</button>
+    <button class="tab" onclick="switchTab('support',this)">💬 Support</button>
+  </div>
+
+  <div id="tab-shop">
+    <div class="hero">
+      <div class="hero-text">
+        <div class="hero-tag">🔥 MEGA SALE — UP TO 40% OFF</div>
+        <h1>Top Gadgets at <span>Unbeatable</span> Prices</h1>
+        <p>Phones, laptops, earbuds and more. Fast delivery, easy returns.</p>
+        <div class="hero-actions">
+          <button class="btn btn-blue" onclick="document.getElementById('products-anchor').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+          <button class="btn btn-ghost" onclick="filterByCategory('sale',null)">View Deals</button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Products</div></div>
+        <div class="stat"><div class="stat-num">10k+</div><div class="stat-label">Orders</div></div>
+        <div class="stat"><div class="stat-num">4.7★</div><div class="stat-label">Rating</div></div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-header"><span class="section-title">Categories</span></div>
+      <div class="cats">
+        <div class="cat active" onclick="filterByCategory('all',this)"><span class="cat-emoji">🏪</span><span class="cat-name">All</span></div>
+        <div class="cat" onclick="filterByCategory('phones',this)"><span class="cat-emoji">📱</span><span class="cat-name">Phones</span></div>
+        <div class="cat" onclick="filterByCategory('laptops',this)"><span class="cat-emoji">💻</span><span class="cat-name">Laptops</span></div>
+        <div class="cat" onclick="filterByCategory('audio',this)"><span class="cat-emoji">🎧</span><span class="cat-name">Audio</span></div>
+        <div class="cat" onclick="filterByCategory('accessories',this)"><span class="cat-emoji">🔌</span><span class="cat-name">Accessories</span></div>
+        <div class="cat" onclick="filterByCategory('wearables',this)"><span class="cat-emoji">⌚</span><span class="cat-name">Wearables</span></div>
+      </div>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">Sort:</span>
+      <select class="filter-select" onchange="activeSort=this.value;applyFilters()">
+        <option value="">Default</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="rating">Best Rated</option>
+      </select>
+      <span class="filter-label">Price:</span>
+      <select class="filter-select" id="priceFilter" onchange="applyFilters()">
+        <option value="">All Prices</option>
+        <option value="0-500">Under 500</option>
+        <option value="500-5000">500 to 5000</option>
+        <option value="5000-20000">5000 to 20000</option>
+        <option value="20000-999999">Above 20000</option>
+      </select>
+    </div>
+    <div class="products" id="products-anchor">
+      <div class="products-count" id="prodCount">Loading...</div>
+      <div class="grid" id="prodGrid"></div>
+    </div>
+  </div>
+
+  <div id="tab-orders" style="display:none">
+    <div class="tracker-section">
+      <div class="section-title">My Orders</div>
+      <p class="sub-text">Your recent purchases.</p>
+      <div id="myOrdersList"><p class="sub-text">Please login to view orders.</p></div>
+    </div>
+  </div>
+
+  <div id="tab-track" style="display:none">
+    <div class="tracker-section">
+      <div class="section-title">Track Your Order</div>
+      <p class="sub-text">Enter your Order ID for live status.</p>
+      <div class="tracker-form">
+        <input class="track-input" id="trackInput" placeholder="e.g. TZ-20240192"/>
+        <button class="track-btn" onclick="trackOrder()">Track</button>
+      </div>
+      <div class="track-result" id="trackResult">
+        <div class="track-id" id="trackId"></div>
+        <div class="track-status" id="trackStatus"></div>
+        <div class="steps" id="trackSteps"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-support" style="display:none">
+    <div class="support-section">
+      <div class="section-title">Customer Support</div>
+      <p class="sub-text">Available 7 days a week.</p>
+      <div class="sup-grid">
+        <div class="sup-card"><div class="sup-icon">📞</div><div class="sup-title">Call Support</div><div class="sup-desc">Mon to Sat, 9AM to 8PM.</div><div class="sup-link">+91-161-555-0199</div></div>
+        <div class="sup-card"><div class="sup-icon">✉️</div><div class="sup-title">Email Us</div><div class="sup-desc">Reply within 24 hours.</div><div class="sup-link">support@techzone.in</div></div>
+        <div class="sup-card"><div class="sup-icon">↩️</div><div class="sup-title">Returns</div><div class="sup-desc">7-day hassle-free returns.</div><div class="sup-link">Start Return</div></div>
+        <div class="sup-card"><div class="sup-icon">🛡️</div><div class="sup-title">Warranty</div><div class="sup-desc">Manufacturer warranty on all items.</div><div class="sup-link">Check Warranty</div></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">Built by <strong>Anshu</strong> · TechZone Full Stack Project · 2026</footer>
+
+  <div class="overlay" id="overlay" onclick="closeCart()"></div>
+  <div class="drawer" id="drawer">
+    <div class="drawer-head"><h3>Your Cart 🛒</h3><button class="drawer-close" onclick="closeCart()">✕</button></div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-footer" id="drawerFooter" style="display:none">
+      <div class="total-row"><span>Subtotal</span><span id="dSubtotal"></span></div>
+      <div class="total-row"><span>Delivery</span><span id="dDelivery"></span></div>
+      <div class="total-row big"><span>Total</span><span id="dTotal"></span></div>
+      <button class="checkout-btn" onclick="placeOrder()">Place Order</button>
+    </div>
+  </div>
+
+  <div class="modal-wrap" id="productModal" onclick="if(event.target===this)this.classList.remove('show')">
+    <div class="modal">
+      <div class="modal-grid">
+        <div class="modal-img" id="mImg"></div>
+        <div class="modal-info">
+          <button class="modal-close-btn" onclick="document.getElementById('productModal').classList.remove('show')">✕</button>
+          <div class="modal-brand" id="mBrand"></div>
+          <div class="modal-title" id="mTitle"></div>
+          <div class="modal-rating" id="mRating"></div>
+          <div class="modal-price" id="mPrice"></div>
+          <div class="modal-price-sub" id="mPriceSub"></div>
+          <div class="modal-desc" id="mDesc"></div>
+          <div class="modal-options" id="mOpts"></div>
+          <div class="modal-actions">
+            <button class="m-add-btn" id="mAddBtn">Add to Cart</button>
+            <button class="m-wish-btn" id="mWishBtn">🤍</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-wrap" id="loginModal" onclick="if(event.target===this)this.classList.remove('show')">
+    <div class="modal auth-modal">
+      <div class="auth-content">
+        <button class="modal-close-btn" onclick="document.getElementById('loginModal').classList.remove('show')">✕</button>
+        <h2 class="auth-title">Welcome Back 👋</h2>
+        <p class="sub-text">Login to your TechZone account</p>
+        <div class="form-group"><label>Email</label><input type="email" id="loginEmail" class="form-input" placeholder="you@email.com"/></div>
+        <div class="form-group"><label>Password</label><input type="password" id="loginPassword" class="form-input" placeholder="Password"/></div>
+        <div id="loginError" class="form-error"></div>
+        <button class="checkout-btn" onclick="loginUser()">Login</button>
+        <p class="auth-switch">No account? <a onclick="document.getElementById('loginModal').classList.remove('show');document.getElementById('registerModal').classList.add('show')">Sign up</a></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-wrap" id="registerModal" onclick="if(event.target===this)this.classList.remove('show')">
+    <div class="modal auth-modal">
+      <div class="auth-content">
+        <button class="modal-close-btn" onclick="document.getElementById('registerModal').classList.remove('show')">✕</button>
+        <h2 class="auth-title">Create Account 🚀</h2>
+        <p class="sub-text">Join TechZone today</p>
+        <div class="form-group"><label>Full Name</label><input type="text" id="regName" class="form-input" placeholder="Anshu Rajput"/></div>
+        <div class="form-group"><label>Email</label><input type="email" id="regEmail" class="form-input" placeholder="you@email.com"/></div>
+        <div class="form-group"><label>Password</label><input type="password" id="regPassword" class="form-input" placeholder="Min 6 characters"/></div>
+        <div id="regError" class="form-error"></div>
+        <button class="checkout-btn" onclick="registerUser()">Create Account</button>
+        <p class="auth-switch">Have an account? <a onclick="document.getElementById('registerModal').classList.remove('show');document.getElementById('loginModal').classList.add('show')">Login</a></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-wrap" id="checkoutModal" onclick="if(event.target===this)this.classList.remove('show')">
+    <div class="modal auth-modal">
+      <div class="auth-content">
+        <button class="modal-close-btn" onclick="document.getElementById('checkoutModal').classList.remove('show')">✕</button>
+        <h2 class="auth-title">Delivery Details 📦</h2>
+        <div class="form-group"><label>Full Name</label><input type="text" id="chkName" class="form-input"/></div>
+        <div class="form-group"><label>Phone</label><input type="text" id="chkPhone" class="form-input"/></div>
+        <div class="form-group"><label>Street Address</label><input type="text" id="chkStreet" class="form-input"/></div>
+        <div class="form-group"><label>City</label><input type="text" id="chkCity" class="form-input" value="Ludhiana"/></div>
+        <div class="form-group"><label>Pincode</label><input type="text" id="chkPin" class="form-input"/></div>
+        <div id="chkError" class="form-error"></div>
+        <button class="checkout-btn" onclick="confirmOrder()">Confirm Order</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/tracker.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

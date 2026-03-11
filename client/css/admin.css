@@ -1,0 +1,115 @@
+.admin-section { padding: 28px 24px; }
+.admin-title   { font-size: 1.2rem; font-weight: 700; margin-bottom: 20px; }
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.stat-card {
+  background: white; border: 1.5px solid var(--light);
+  border-radius: var(--radius); padding: 24px 20px; text-align: center;
+}
+
+.stat-icon { font-size: 2rem; margin-bottom: 10px; }
+.stat-val  { font-size: 1.8rem; font-weight: 700; margin-bottom: 4px; }
+.stat-key  { font-size: 13px; color: var(--gray); }
+
+/* TABLE */
+.admin-table-wrap { overflow-x: auto; }
+.admin-table {
+  width: 100%; border-collapse: collapse;
+  background: white; border-radius: var(--radius);
+  overflow: hidden; border: 1.5px solid var(--light);
+}
+.admin-table th {
+  background: var(--bg); padding: 12px 16px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.5px;
+  color: var(--gray); text-align: left; text-transform: uppercase;
+}
+.admin-table td {
+  padding: 12px 16px; border-top: 1px solid var(--light);
+  font-size: 13px; vertical-align: middle;
+}
+.admin-table tr:hover td { background: var(--bg); }
+
+.tbl-btn {
+  padding: 5px 12px; border-radius: 5px; border: none;
+  font-family: 'DM Sans', sans-serif; font-size: 12px;
+  font-weight: 600; cursor: pointer; margin-right: 4px;
+}
+.tbl-btn.edit   { background: var(--blue-light); color: var(--blue); }
+.tbl-btn.delete { background: #FEF2F2; color: var(--red); }
+
+/* STATUS BADGES */
+.status-badge {
+  padding: 4px 10px; border-radius: 20px;
+  font-size: 11px; font-weight: 700;
+}
+.status-confirmed       { background: #EFF6FF; color: #2563EB; }
+.status-packed          { background: #FFFBEB; color: #D97706; }
+.status-shipped         { background: #F5F3FF; color: #7C3AED; }
+.status-out-for-delivery{ background: #FFF7ED; color: #EA580C; }
+.status-delivered       { background: #F0FDF4; color: #16A34A; }
+.status-cancelled       { background: #FEF2F2; color: #DC2626; }
+
+.role-badge { padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+.role-admin { background: #FFF7ED; color: #EA580C; }
+.role-user  { background: var(--blue-light); color: var(--blue); }
+
+/* FORM */
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-group { margin-bottom: 14px; }
+.form-group label { display: block; font-size: 12px; font-weight: 700; color: var(--gray); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+.form-input {
+  width: 100%; padding: 10px 12px;
+  border: 1.5px solid var(--light); border-radius: 7px;
+  font-family: 'DM Sans', sans-serif; font-size: 14px;
+  outline: none; background: white; color: var(--dark);
+  resize: vertical;
+}
+.form-input:focus { border-color: var(--blue); }
+.form-err { color: var(--red); font-size: 13px; margin-bottom: 10px; min-height: 18px; }
+
+/* ORDER CARDS on main site */
+.order-card {
+  background: white; border: 1.5px solid var(--light);
+  border-radius: var(--radius); padding: 20px; margin-bottom: 16px;
+}
+.order-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+.order-id   { font-weight: 700; font-size: 14px; }
+.order-date { font-size: 12px; color: var(--gray); margin-top: 2px; }
+.order-status {
+  padding: 4px 12px; border-radius: 20px;
+  font-size: 11px; font-weight: 700;
+}
+.order-items { margin-bottom: 10px; }
+.order-item-row {
+  display: flex; justify-content: space-between;
+  font-size: 13px; color: var(--gray); padding: 3px 0;
+}
+.order-total { font-size: 14px; padding-top: 10px; border-top: 1px solid var(--light); }
+
+/* AUTH TABS */
+.auth-tab.active {
+  color: var(--blue) !important;
+  border-bottom-color: var(--blue) !important;
+  border-bottom: 2px solid var(--blue) !important;
+}
+
+/* USER MENU */
+.user-menu { position: relative; cursor: pointer; }
+.user-dropdown {
+  display: none; position: absolute; top: 110%; right: 0;
+  background: white; border: 1.5px solid var(--light);
+  border-radius: 8px; min-width: 140px; box-shadow: var(--shadow);
+  z-index: 50; padding: 6px 0;
+}
+.user-menu:hover .user-dropdown { display: block; }
+.user-dropdown a {
+  display: block; padding: 9px 16px;
+  font-size: 13px; color: var(--dark); cursor: pointer;
+  text-decoration: none;
+}
+.user-dropdown a:hover { background: var(--bg); }
